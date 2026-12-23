@@ -253,14 +253,14 @@ footer {
 
 <script>
 // One record per app. To publish a new build, change its values here.
-// driveId is the file's id on Google Drive; empty means the file is not uploaded yet.
+// url is the file's direct download link (a GitHub release asset); empty means it is not uploaded yet.
 const APPS = [
   {
     name: 'مقدم الخدمة',
     english: 'Provider',
     icon: 'M8 3v4a4 4 0 0 0 8 0V3M6 3h2m8 0h2M12 11v4a4 4 0 0 0 8 0v-1m0 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
     file: 's-provider_v(1.0)_date(23-12)_time(11-57)_release.apk',
-    driveId: '1URuj6MR8s4LYLRkI7z-upjJT_akdvBas',
+    url: 'https://github.com/mahmoudhamdii/salamtak-mobile/releases/download/provider-v1.0-23-12-1157/s-provider_v.1.0._date.23-12._time.11-57._release.apk',
     version: '1.0',
     build: '1',
     type: 'release',
@@ -285,7 +285,7 @@ const APPS = [
     english: 'Administration',
     icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
     file: 's-admin_v(1.0)_date(23-12)_time(12-10)_release.apk',
-    driveId: '164hkyH5z4PcVHltuDjVXBI8B5acgPxwE',
+    url: 'https://github.com/mahmoudhamdii/salamtak-mobile/releases/download/admin-v1.0-23-12-1210/s-admin_v.1.0._date.23-12._time.12-10._release.apk',
     version: '1.0',
     build: '1',
     type: 'release',
@@ -336,11 +336,6 @@ function icon(path) {
 
 const DOWNLOAD_ICON = 'M12 4v11m0 0-4-4m4 4 4-4M5 19h14';
 
-// A Drive link that starts the download at once: confirm=t skips Drive's warning page.
-function driveLink(id) {
-  return 'https://drive.usercontent.google.com/download?export=download&confirm=t&id=' + encodeURIComponent(id);
-}
-
 function ltr(text, mono) {
   return el('span', { class: mono ? 'ltr mono' : 'ltr', text });
 }
@@ -362,21 +357,21 @@ function fileName(name) {
 }
 
 function downloadButton(app) {
-  if (!app.driveId) {
+  if (!app.url) {
     return el('span', { class: 'btn btn--off', role: 'link', 'aria-disabled': 'true' }, [
       icon(DOWNLOAD_ICON),
       el('span', { text: 'تحميل' }),
     ]);
   }
-  return el('a', { class: 'btn', href: driveLink(app.driveId), rel: 'noopener' }, [
+  return el('a', { class: 'btn', href: app.url, rel: 'noopener' }, [
     icon(DOWNLOAD_ICON),
     el('span', { text: 'تحميل' }),
   ]);
 }
 
 function appCard(app) {
-  const note = app.driveId
-    ? 'يبدأ التحميل مباشرة من Google Drive. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.'
+  const note = app.url
+    ? 'يبدأ التحميل مباشرة عند الضغط. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.'
     : 'لم يُرفع الملف بعد، وسيعمل الزر فور رفعه.';
 
   return el('section', { class: 'app', id: app.english.toLowerCase() }, [
