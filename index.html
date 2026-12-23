@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salamtak Mobile Management</title>
+<meta name="claude:search" content="Download page for the Salamtak mobile apps on Android. The screen is split in two halves, Provider and Administration, each with a download button for its APK, a table of the build's details (version, build type, date, time, size) and a list of what changed in it. Navy and blue Salamtak brand, Arabic, right to left.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a navy brand band on top, then two equal columns, Provider and Administration. */
+:root {
+  --deep: #0F2440;
+  --blue: #2F80ED;
+  --blue-ink: #1F63C4;
+  --ice: #E1EEFD;
+  --ground: #F4F7FB;
+  --surface: #FFFFFF;
+  --line: #DFE5EC;
+  --ink: #0F2440;
+  --ink-soft: #5B6B80;
+  --warn-ink: #8A5A00;
+  --warn-soft: #FFF3D6;
+  --on-blue: #FFFFFF;
+  --font-display: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --blue: #4A92F0;
+    --blue-ink: #8DBBF7;
+    --ice: #17335A;
+    --ground: #081527;
+    --surface: #0F2440;
+    --line: #24406A;
+    --ink: #EEF4FC;
+    --ink-soft: #9FB2CB;
+    --warn-ink: #FFD98A;
+    --warn-soft: #4A3A12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --blue: #4A92F0;
+  --blue-ink: #8DBBF7;
+  --ice: #17335A;
+  --ground: #081527;
+  --surface: #0F2440;
+  --line: #24406A;
+  --ink: #EEF4FC;
+  --ink-soft: #9FB2CB;
+  --warn-ink: #FFD98A;
+  --warn-soft: #4A3A12;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.band {
+  background: var(--deep);
+  color: #FFFFFF;
+  padding: 28px 24px;
+}
+.band__in {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.band img { height: 38px; width: auto; max-width: 100%; display: block; }
+.band h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.band p { margin: 2px 0 0; color: #A9C3E8; font-size: 13px; }
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+
+/* On a phone the two apps stack, so a small bar jumps to each one. */
+.jump { display: none; }
+@media (max-width: 760px) {
+  .jump {
+    display: flex; gap: 6px;
+    position: sticky; top: 0; z-index: 2;
+    padding: 8px 16px;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+  }
+  .jump a {
+    flex: 1; min-height: 44px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); text-decoration: none;
+    font-weight: 600; font-size: 14px;
+  }
+  .jump a:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+  .band { padding: 18px 16px; }
+  .band h1 { font-size: 17px; }
+  .band img { height: 28px; }
+  main { padding: 16px 16px 32px; gap: 16px; }
+  .app { padding: 16px; border-radius: 18px; gap: 16px; scroll-margin-top: 70px; }
+  .get { padding: 12px; }
+  .get__file { font-size: 12px; }
+  th { width: 40%; }
+}
+
+.app {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.app__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.app__mark {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: var(--ice); color: var(--blue-ink);
+  display: grid; place-items: center; flex: none;
+}
+.app__mark svg { width: 24px; height: 24px; }
+.app__names { flex: 1; min-width: 0; }
+.app h2 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+.app__en { color: var(--ink-soft); font-size: 12px; letter-spacing: 0.04em; }
+.chip {
+  font-size: 12px; font-weight: 600;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--ice); color: var(--blue-ink);
+}
+.chip--debug { background: var(--warn-soft); color: var(--warn-ink); }
+
+.get {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--ground);
+  border-radius: 16px;
+  padding: 16px;
+}
+.get__file {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  direction: ltr; text-align: left;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--blue); color: var(--on-blue);
+  font-family: var(--font-display); font-size: 16px; font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover { background: var(--blue-ink); color: #FFFFFF; }
+.btn:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 3px; }
+.btn svg { width: 20px; height: 20px; }
+.btn--off {
+  background: var(--line); color: var(--ink-soft);
+  cursor: not-allowed;
+}
+.btn--off:hover { background: var(--line); color: var(--ink-soft); }
+.get__note { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+
+h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 600;
+  color: var(--ink-soft);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 14px;
+}
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+th { width: 42%; font-weight: 500; color: var(--ink-soft); }
+td { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+td .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+td .mono { font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
+
+.changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.changes li {
+  position: relative;
+  padding-inline-start: 18px;
+  font-size: 14px;
+}
+.changes li::before {
+  content: "";
+  position: absolute; inset-inline-start: 0; top: 0.75em;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue);
+}
+
+footer {
+  max-width: 1120px; margin: 0 auto; padding: 0 16px 40px;
+  color: var(--ink-soft); font-size: 12.5px;
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band__in">
+    <div>
+      <h1>Salamtak Mobile Management</h1>
+      <p>نسخ تطبيقات سلامتك على أندرويد: مقدم الخدمة والإدارة</p>
+    </div>
+    <img src="wordmark.png" alt="سلامتك" width="700" height="172">
+  </div>
+</header>
+
+<nav class="jump" aria-label="التطبيقات">
+  <a href="#provider">مقدم الخدمة</a>
+  <a href="#administration">الإدارة</a>
+</nav>
+
+<main id="apps"></main>
+
+<footer>
+  النسخ المعروضة هنا للاختبار الداخلي، وتعمل على خادم التجربة. آخر تحديث للصفحة: <span id="updated"></span>.
+</footer>
+
+<script>
+// One record per app. To publish a new build, change its values here.
+// driveId is the file's id on Google Drive; empty means the file is not uploaded yet.
+const APPS = [
+  {
+    name: 'مقدم الخدمة',
+    english: 'Provider',
+    icon: 'M8 3v4a4 4 0 0 0 8 0V3M6 3h2m8 0h2M12 11v4a4 4 0 0 0 8 0v-1m0 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+    file: 's-provider_v(1.0)_date(23-12)_time(11-57)_release.apk',
+    driveId: '1URuj6MR8s4LYLRkI7z-upjJT_akdvBas',
+    version: '1.0',
+    build: '1',
+    type: 'release',
+    date: '23 ديسمبر 2026',
+    time: '11:57 ص',
+    size: '92.9 ميجابايت',
+    minAndroid: 'أندرويد 7.0 فأحدث',
+    branch: 'new-branding',
+    commit: '195068d',
+    changes: [
+      'الهوية البصرية الجديدة لسلامتك: الألوان والشعار وشاشة البداية وأيقونة التطبيق.',
+      'تفاصيل الطلب الجديدة، والدفع والاسترداد كما في بوابة الويب.',
+      'حجز طلبات خدمات مركز القيادة والتحكم من التطبيق، وإغلاق البلاغ تلقائيًا عند حفظ الطلب.',
+      'الملف الطبي بتصميمه الجديد، وإضافة حساسية منه، وشجرة العائلة والأمراض المتوطنة.',
+      'تحذير الطبيب من الحساسية وتعارض الأدوية قبل حفظ الروشتة.',
+      'قائمة مرضى الطبيب كما في بوابة الويب، وزر «ملف المريض الشامل» في الكشف.',
+      'التحويل إلى تخصص آخر مع ورقة التحويل بصيغة PDF، والإملاء الصوتي في حقول الكشف.',
+    ],
+  },
+  {
+    name: 'الإدارة',
+    english: 'Administration',
+    icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
+    file: 's-admin_v(1.0)_date(23-12)_time(12-10)_release.apk',
+    driveId: '164hkyH5z4PcVHltuDjVXBI8B5acgPxwE',
+    version: '1.0',
+    build: '1',
+    type: 'release',
+    date: '23 ديسمبر 2026',
+    time: '12:10 م',
+    size: '56.6 ميجابايت',
+    minAndroid: 'أندرويد 7.0 فأحدث',
+    branch: 'feature/patients-list',
+    commit: '16414c6',
+    changes: [
+      'الهوية البصرية الجديدة لسلامتك: الألوان والشعار ونقش القلب ورعاية وزارة الصحة وأيقونة التطبيق.',
+      'قائمة المرضى المشتركين مع البحث وفلتر الحالة والصفحات، تُفتح من النظرة التنفيذية.',
+      'تبويب مركز القيادة والتحكم: فلتر فئة مقدم الخدمة ونوع البلاغ، وبطاقة لكل فرع، والتفاصيل حسب المحافظة.',
+      'البطاقات التي لا تنتهي تظهر دون تاريخ انتهاء، والأشرطة فارغة حين لا توجد بيانات.',
+      'نصوص شرح قياس السكر الجديدة.',
+    ],
+  },
+];
+
+const UPDATED = '23 ديسمبر 2026';
+
+const TYPE_LABEL = { release: 'Release', debug: 'Debug' };
+
+function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key === 'text') node.textContent = value;
+    else node.setAttribute(key, value);
+  }
+  for (const child of children || []) node.append(child);
+  return node;
+}
+
+function icon(path) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', path);
+  svg.append(p);
+  return svg;
+}
+
+const DOWNLOAD_ICON = 'M12 4v11m0 0-4-4m4 4 4-4M5 19h14';
+
+// A Drive link that starts the download at once: confirm=t skips Drive's warning page.
+function driveLink(id) {
+  return 'https://drive.usercontent.google.com/download?export=download&confirm=t&id=' + encodeURIComponent(id);
+}
+
+function ltr(text, mono) {
+  return el('span', { class: mono ? 'ltr mono' : 'ltr', text });
+}
+
+function row(label, value) {
+  const cell = el('td');
+  cell.append(value);
+  return el('tr', {}, [el('th', { scope: 'row', text: label }), cell]);
+}
+
+// The file name, allowed to wrap only after an underscore.
+function fileName(name) {
+  const box = el('div', { class: 'get__file' });
+  name.split('_').forEach((part, index, parts) => {
+    box.append(part + (index < parts.length - 1 ? '_' : ''));
+    if (index < parts.length - 1) box.append(document.createElement('wbr'));
+  });
+  return box;
+}
+
+function downloadButton(app) {
+  if (!app.driveId) {
+    return el('span', { class: 'btn btn--off', role: 'link', 'aria-disabled': 'true' }, [
+      icon(DOWNLOAD_ICON),
+      el('span', { text: 'تحميل' }),
+    ]);
+  }
+  return el('a', { class: 'btn', href: driveLink(app.driveId), rel: 'noopener' }, [
+    icon(DOWNLOAD_ICON),
+    el('span', { text: 'تحميل' }),
+  ]);
+}
+
+function appCard(app) {
+  const note = app.driveId
+    ? 'يبدأ التحميل مباشرة من Google Drive. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.'
+    : 'لم يُرفع الملف بعد، وسيعمل الزر فور رفعه.';
+
+  return el('section', { class: 'app', id: app.english.toLowerCase() }, [
+    el('div', { class: 'app__head' }, [
+      el('div', { class: 'app__mark' }, [icon(app.icon)]),
+      el('div', { class: 'app__names' }, [
+        el('h2', { text: app.name }),
+        el('div', { class: 'app__en', text: app.english }),
+      ]),
+      el('span', {
+        class: app.type === 'debug' ? 'chip chip--debug' : 'chip',
+        text: TYPE_LABEL[app.type] + ' · ' + app.version,
+      }),
+    ]),
+    el('div', { class: 'get' }, [
+      fileName(app.file),
+      downloadButton(app),
+      el('p', { class: 'get__note', text: note }),
+    ]),
+    el('div', {}, [
+      el('h3', { text: 'تفاصيل النسخة' }),
+      el('table', {}, [
+        el('tbody', {}, [
+          row('رقم الإصدار', ltr(app.version)),
+          row('رقم البناء', ltr(app.build)),
+          row('نوع البناء', ltr(TYPE_LABEL[app.type])),
+          row('التاريخ', app.date),
+          row('الوقت', app.time),
+          row('حجم الملف', app.size),
+          row('يعمل على', app.minAndroid),
+          row('الخادم', 'خادم التجربة'),
+          row('الفرع', ltr(app.branch + ' · ' + app.commit, true)),
+        ]),
+      ]),
+    ]),
+    el('div', {}, [
+      el('h3', { text: 'ما الجديد في هذه النسخة' }),
+      el('ul', { class: 'changes' }, app.changes.map((text) => el('li', { text }))),
+    ]),
+  ]);
+}
+
+document.getElementById('apps').append(...APPS.map(appCard));
+document.getElementById('updated').textContent = UPDATED;
+</script>
+</body>
+</html>
